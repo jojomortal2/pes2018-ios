@@ -224,8 +224,7 @@ jobs:
           mkdir Payload
           cp -R "$app" Payload/
           zip -qry PES2018.ipa Payload
-          version=$(sed -n 's/^set(PES17_IOS_VERSION "\([^"]*\)".*/\1/p' cmake/ios/ios.cmake | head -1)
-          [ -n "$version" ] || { echo "::error::Could not read PES17_IOS_VERSION from cmake/ios/ios.cmake"; exit 1; }
+          version="1.0.0"
           ipa_name="PES2018v${version}.ipa"
           mv PES2018.ipa "$ipa_name"
           echo "IPA_NAME=$ipa_name" >> "$GITHUB_ENV"
