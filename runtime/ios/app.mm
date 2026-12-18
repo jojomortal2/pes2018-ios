@@ -3388,7 +3388,7 @@ static NSString* PESSizeText(unsigned long long n)
     if (g_started.load() || g_installing.load()) return;
     if (!_downloadManager) _downloadManager = [PESDownloadManager sharedManager];
     _launcher.hidden = NO;
-    _status.text = "Falha ao instalar arquivo baixado: ";
+    _status.text = @"Falha ao instalar arquivo baixado: ";
     _downloadProgress.progress = 0;
     _downloadMainButton.enabled = NO;
     _downloadURLButton.enabled = NO;
