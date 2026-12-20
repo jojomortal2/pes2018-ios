@@ -1505,6 +1505,9 @@ static void PESStyleClose(UIButton* b)
     credit.textAlignment = NSTextAlignmentLeft;
     credit.tag = 1706;
     [_launcher addSubview:credit];
+    credit.userInteractionEnabled = YES;
+    [credit addGestureRecognizer:[[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(openJojomortalYouTube)]];
+
 
     // Memory-unlock status: whether the re-signed app kept the increased-memory
     // entitlement (4 GB phones crash at full time without it). Tapping it explains.
@@ -1709,19 +1712,19 @@ static void PESStyleClose(UIButton* b)
     [_downloadPanel addSubview:_downloadProgress];
 
     _pauseButton = [UIButton buttonWithType:UIButtonTypeSystem];
-    [_pauseButton setTitle:@"Ⅱ Pausar" forState:UIControlStateNormal];
+    [_pauseButton setTitle:@"Ⅱ Pausa" forState:UIControlStateNormal];
     [_pauseButton addTarget:self action:@selector(pauseGameDownload) forControlEvents:UIControlEventTouchUpInside];
     [self styleGlassButton:_pauseButton];
     [_downloadPanel addSubview:_pauseButton];
 
     _resumeButton = [UIButton buttonWithType:UIButtonTypeSystem];
-    [_resumeButton setTitle:@"▶ Continuar" forState:UIControlStateNormal];
+    [_resumeButton setTitle:@"▶ Seguir" forState:UIControlStateNormal];
     [_resumeButton addTarget:self action:@selector(resumeGameDownload) forControlEvents:UIControlEventTouchUpInside];
     [self styleGlassButton:_resumeButton];
     [_downloadPanel addSubview:_resumeButton];
 
     _cancelButton = [UIButton buttonWithType:UIButtonTypeSystem];
-    [_cancelButton setTitle:@"✕ Cancelar" forState:UIControlStateNormal];
+    [_cancelButton setTitle:@"✕ Parar" forState:UIControlStateNormal];
     [_cancelButton addTarget:self action:@selector(cancelGameDownload) forControlEvents:UIControlEventTouchUpInside];
     [self styleGlassButton:_cancelButton];
     [_downloadPanel addSubview:_cancelButton];
@@ -3046,6 +3049,12 @@ static NSString* const kStoreBase = @"https://raw.githubusercontent.com/jamesmit
     }]];
     [alert addAction:[UIAlertAction actionWithTitle:@"Fechar" style:UIAlertActionStyleCancel handler:nil]];
     [self presentViewController:alert animated:YES completion:nil];
+}
+- (void)openJojomortalYouTube
+{
+    NSString* link = [@"https://youtube.com/" stringByAppendingString:@"playlist?list=PLcKlu--ei6W0&si=B7PlCM30-Pt5oKK8"];
+    NSURL* url = [NSURL URLWithString:link];
+    if (url) [UIApplication.sharedApplication openURL:url options:@{} completionHandler:nil];
 }
 
 - (void)showBugReport
